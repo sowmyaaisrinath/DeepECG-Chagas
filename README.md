@@ -104,8 +104,8 @@ Arguments:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/sowmyaaisrinath/ecg-chagas.git
-   cd ecg-chagas
+   git clone https://github.com/sowmyaaisrinath/DeepECG-Chagas.git
+   cd DeepECG-Chagas
    ```
 
 2. Install dependencies:
