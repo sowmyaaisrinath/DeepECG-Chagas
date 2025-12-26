@@ -1,4 +1,4 @@
-# ECG Chagas Disease Classification
+# DeepECG-Chagas
 
 This project implements and compares different deep learning models for ECG-based Chagas disease classification. The models include CNNLSTM, ViT (Vision Transformer), and HeartGPT architectures.
 
@@ -53,23 +53,80 @@ The `visualize_results.py` script generates interactive visualizations comparing
 - Use the toolbar to zoom, pan, and reset the view
 - Export plots as PNG files using the save tool
 
-## Model Training
+## Usage
 
-To train the models:
+### Data Preparation
 
-1. Prepare the datasets using the preparation scripts
-2. Run the training script:
+Prepare the datasets using the preparation scripts:
+
+```bash
+# Prepare all datasets
+python prepare_all_data.py
+
+# Or prepare individual datasets
+python prepare_code15_data.py
+python prepare_ptbxl_data.py
+python prepare_samitrop_data.py
+
+# Split data into train/validation sets
+python prepare_train_and_val_data.py
+```
+
+### Model Training
+
+Train models using the training script:
+
+```bash
+python train_model.py --m <model_name> --dt <data_type> [options]
+
+# Examples:
+# Train CNNLSTM with spectrogram data
+python train_model.py --m CNNLSTM --dt spec --e 50 --lr 0.001
+
+# Train ViT with spectrogram data
+python train_model.py --m ViT --dt spec --e 50 --lr 0.001
+
+# Train HeartGPT with tokenized data
+python train_model.py --m HeartGPT --dt token --e 50 --lr 0.001
+
+# Enable Weights & Biases logging
+python train_model.py --m CNNLSTM --dt spec --wandb
+```
+
+Arguments:
+- `--m`: Model name (CNNLSTM, ViT, or HeartGPT)
+- `--dt`: Data type (raw, spec, or token)
+- `--e`: Number of epochs (default: 50)
+- `--lr`: Learning rate (default: 0.001)
+- `--wandb`: Enable Weights & Biases logging (optional)
+
+## Installation
+
+1. Clone the repository:
    ```bash
-   python train_model.py
+   git clone https://github.com/sowmyaaisrinath/ecg-chagas.git
+   cd ecg-chagas
+   ```
+
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
    ```
 
 ## Dependencies
 
+The project requires:
 - Python 3.x
-- PyTorch
+- PyTorch (>=2.0.0)
+- NumPy, Pandas
+- scikit-learn
+- Matplotlib, Seaborn
 - Bokeh (for visualization)
-- Pandas
-- NumPy
+- WFDB (for ECG data processing)
+- Transformers (Hugging Face)
+- Weights & Biases (wandb, optional)
+
+See `requirements.txt` for the complete list of dependencies with versions.
 
 ## Data Preparation
 
